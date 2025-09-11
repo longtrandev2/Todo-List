@@ -2,10 +2,6 @@
 
 ![Status](https://img.shields.io/badge/status-WIP-yellow) ![License](https://img.shields.io/badge/license-MIT-blue) ![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
-README cho web To‑Do tối giản, **frontend‑only trước, mở rộng backend sau**. Codebase: Vite + React + TS + Tailwind. Hướng dẫn kèm triển khai **VPS + domain + HTTPS**.
-
-*Last updated: 2025-09-08*
-
 ---
 
 ## 🏁 Giới thiệu
