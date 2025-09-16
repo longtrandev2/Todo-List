@@ -1,40 +1,87 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { Popover, PopoverTrigger } from "@/components/ui/popover"
 import { PopoverContent } from "@radix-ui/react-popover";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FilterItem } from "./FilterItem";
 import { Label } from "@radix-ui/react-dropdown-menu";
+import { v4 as uuidv4 } from 'uuid'
+import { FilterTitle } from "./FilterTitle";
 export type Option = {
-  label : string;
-  icon ?: string;
+  label: string;
+  icon: string;
+  isTick: boolean;
+  id: string;
 }
 
 export type FilterMenuProps = {
-  label: string;
+  title: string;
   options: Option[];
 };
 
 // const activeText  = Array.isArray(value) ? value.join(", ") : value;
 
-export const FilterMenu = ({label, options} :FilterMenuProps) => {
-  const filterList  = options.map((option) => {
-    return <FilterItem label={option.label} icon = {option.icon}></FilterItem>
+export const FilterMenu = ({ title, options }: FilterMenuProps) => {
+  const onSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setSearchFilter(e.target.value)
+  }
+
+  const onOpenMenu =  () =>{
+    setSearchFilter("")
+  }
+  
+  const onTickChange = (idOption : string) =>{
+    console.log(idOption)
+    setFilterOptions((prevState) =>{
+        return prevState.map((option)=>{
+          if(option.id === idOption){ 
+          
+            return {...option, isTick: !option.isTick};
+          }
+            return option;
+        })
+    })
+  }
+
+  const [searchFilter, setSearchFilter] = useState("");
+  const [filterOptions, setFilterOptions] = useState(options);
+  const visibleOption = filterOptions.filter((option) => {
+    return option.label.toLowerCase().includes(searchFilter.toLowerCase());
+  })
+  const filterList = visibleOption.map((option) => {
+    return <FilterItem key={option.label} option={option} onTickChange={onTickChange} ></FilterItem>
   })
 
+
   return (
-        <Popover>
-            <PopoverTrigger asChild >
-                  <Button className="!border-dashed !border-neutral-400">{label}</Button>
-            </PopoverTrigger>
-            <PopoverContent side="bottom" align="start" className="border-2 rounded-md">
-              <Input placeholder={label} 
-                className="rounded-b-[0] focus-visible:right-0 focus-visible:border-none"></Input>
-              
-              <div className="grid gap-1">
-              {filterList}
-              </div>
-            </PopoverContent>
-        </Popover>
+    <Popover>
+      <PopoverTrigger asChild >
+        <div className="flex">
+        <Button className="border-dashed border-2" variant="ghost" onClick={onOpenMenu}>
+          <i className="bi bi-plus-circle"></i>
+          {title}
+        </Button>
+        <FilterTitle options = {filterOptions}></FilterTitle>
+        </div>
+      </PopoverTrigger>
+      <PopoverContent side="bottom" sideOffset={3} align="start" className="border-2 rounded-md">
+        <div className="flex justify-between">
+          {/* <i className="bi bi-search"></i> */}
+
+          <Input placeholder={title}
+            className="rounded-b-[0]  
+                focus-visible:ring-0
+                focus-visible:ring-offset-0
+                border-0"
+            onChange={onSearchChange}>
+
+          </Input>
+
+        </div>
+        <div className="grid gap-1">
+          {filterList}
+        </div>
+      </PopoverContent>
+    </Popover>
   )
 }

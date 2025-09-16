@@ -4,12 +4,27 @@ import type { Status } from '../types'
 
 
 const STATUS_OPTIONS: Option[] = [
-    {icon:"bi bi-question-circle", label: "Backlog" },
-    {icon:"bi bi-circle", label: "Todo" },
-    {icon:"bi bi-stopwatch", label: "In Progress" },
-    {icon:"bi bi-check2-circle", label: "Done" },
-    {icon:"bi bi-x-circle", label: "Canceled" },
-]
+    {
+        isTick: false, icon: "bi bi-circle", label: "Todo",
+        id: "Todo"
+    },
+    {
+        isTick: false, icon: "bi bi-stopwatch", label: "In Progress",
+        id: "In Progress"
+    },
+    {
+        isTick: false, icon: "bi bi-question-circle", label: "Backlog",
+        id: "Backlog"
+    },
+    {
+        isTick: false, icon: "bi bi-check2-circle", label: "Done",
+        id: "Done"
+    },
+    {
+        isTick: false, icon: "bi bi-x-circle", label: "Canceled",
+        id: "Canceled"
+    },
+] as const;
 
 export function StatusFilter({
 
@@ -19,8 +34,9 @@ export function StatusFilter({
     ;
     return (
         <FilterMenu
-            label="Status"
+            title  ="Status"
             options={STATUS_OPTIONS}
+
         />
     );
 }
