@@ -1,11 +1,12 @@
-export type Status = "Backlog" | "Todo" | "In Progress" | "Done" | "Canceled";
-export type Priority = "Low" | "Medium" | "High";
+export type Status = "Backlog" | "Todo" | "In Progress" | "Done" | "Canceled" |null;
+export type Priority = "Low" | "Medium" | "High" | null;
 
 
 export type Task = {
     id: string;
-    code: string;
+    date: string;
     title: string;
+    description: string;
     status: Status;
     priority: Priority;
 }

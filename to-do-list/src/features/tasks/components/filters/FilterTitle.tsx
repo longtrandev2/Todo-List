@@ -9,11 +9,10 @@ export const FilterTitle = ({options}: {options:Option[]}) => {
   if(tickedFilterOptions.length == 0) return null
   const listTicked = tickedFilterOptions.length >= 3 ?  <div >{tickedFilterOptions.length} selected</div>
   : tickedFilterOptions.map((option) =>{
-    return <div >{option.label}</div>
+    return <div>{option.label}</div>
   })
 
   return (
-    <div className='flex gap-0.5 items-center pl-1'>{listTicked}</div>
+    <div className='flex gap-2 items-center pl-1 border-dashed border-l-2 h-full'>{listTicked}</div>
   )
 }
-

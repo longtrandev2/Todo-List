@@ -56,13 +56,13 @@ export const FilterMenu = ({ title, options }: FilterMenuProps) => {
   return (
     <Popover>
       <PopoverTrigger asChild >
-        <div className="flex">
-        <Button className="border-dashed border-2" variant="ghost" onClick={onOpenMenu}>
+        <Button className="border-dashed border-2 " variant="ghost" onClick={onOpenMenu}>
+          <div className="flex gap-1 items-center">
           <i className="bi bi-plus-circle"></i>
           {title}
+            <FilterTitle options = {filterOptions}></FilterTitle>
+          </div>
         </Button>
-        <FilterTitle options = {filterOptions}></FilterTitle>
-        </div>
       </PopoverTrigger>
       <PopoverContent side="bottom" sideOffset={3} align="start" className="border-2 rounded-md">
         <div className="flex justify-between">
