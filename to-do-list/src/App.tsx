@@ -9,7 +9,7 @@ export type TodoType = {
 function App() {
  
   return (
-    <div className='"flex flex-col w-full max-w-9/12 items-center gap-2 border-2 rounded-2xl p-3 "'>
+    <div className='"flex flex-col w-full max-w-9/12 items-center gap-2 border-2 rounded-2xl "'>
       <TaskPage/>
     </div>   
   )

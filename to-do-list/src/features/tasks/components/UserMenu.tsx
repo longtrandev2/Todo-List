@@ -7,7 +7,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-export const UserMenu = () => {
+export const UserMenu = ({ handleLogout} :{
+  handleLogout: ()=>void;
+}) => {
   return (
      <DropdownMenu>
   <DropdownMenuTrigger><Avatar>
@@ -23,7 +25,9 @@ export const UserMenu = () => {
     <DropdownMenuItem>Team</DropdownMenuItem>
     <DropdownMenuItem>Settings</DropdownMenuItem>
     <DropdownMenuSeparator />
-    <DropdownMenuItem className="!text-red-500 ">Log out</DropdownMenuItem>
+    <DropdownMenuItem className="!text-red-500" onSelect={
+   handleLogout
+    } >Log out</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>  )
 }

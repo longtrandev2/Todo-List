@@ -11,4 +11,12 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+   server: {
+    proxy: {
+      "/api": {
+        target: "http://p-todo.ap-southeast-2.elasticbeanstalk.com",
+        changeOrigin: true,
+      },
+    },
+  },
 })
